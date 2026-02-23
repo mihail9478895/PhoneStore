@@ -1,0 +1,63 @@
+﻿@model IEnumerable<PhoneStoreApp.Models.Phone>
+
+@{
+    ViewData["Title"] = "Нашите Телефони";
+}
+
+<div class="container">
+    <h1 class="my-4 text-center">Налични Телефони</h1>
+
+    <form asp-controller="Phones" asp-action="Index" method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="searchString" class="form-control" placeholder="Търси модел или марка..." />
+            <button type="submit" class="btn btn-primary">🔍 Търси</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Изчисти</a>
+        </div>
+    </form>
+
+    <p class="text-end">
+        <a asp-action="Create" class="btn btn-success">➕ Добави нов модел</a>
+    </p>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div style="height: 250px; overflow: hidden; background: #f8f9fa;">
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl" class="card-img-top p-3" alt="@item.ModelName" style="object-fit: contain; height: 100%; width: 100%;">
+                        }
+                        else
+                        {
+                            <div class="d-flex align-items-center justify-content-center h-100 text-muted">
+                                <span>Няма снимка</span>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">@item.Brand @item.ModelName</h5>
+                        <p class="card-text text-primary fs-4 fw-bold">@item.Price.ToString("C2", new System.Globalization.CultureInfo("bg-BG"))</p>
+                        <p class="card-text text-truncate">@item.Description</p>
+                    </div>
+
+                    <div class="card-footer bg-transparent border-top-0 pb-3">
+                        <div class="d-grid mb-2">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-warning fw-bold shadow-sm">
+                                🛒 КУПИ СЕГА
+                            </a>
+                        </div>
+
+                        <div class="btn-group w-100" role="group">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm">Редактирай</a>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info btn-sm">Детайли</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Изтрий</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

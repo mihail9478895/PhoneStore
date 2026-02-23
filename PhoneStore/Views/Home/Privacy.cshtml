@@ -1,0 +1,43 @@
+﻿@{
+    ViewData["Title"] = "Политика за поверителност";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-9 card shadow-sm p-5 border-0">
+            <h1 class="text-primary mb-4 text-center">🛡️ @ViewData["Title"]</h1>
+
+            <p class="lead text-muted">Вашата сигурност е важна за нас. Тази страница описва как обработваме личните данни в <strong>PhoneStoreApp</strong>.</p>
+
+            <hr class="my-4">
+
+            <div class="mb-4">
+                <h4 class="fw-bold"><i class="bi bi-info-circle"></i> 1. Какви данни събираме?</h4>
+                <p>Събираме данни, които вие предоставяте директно – например име, имейл и адрес, когато правите поръчка или се свързвате с нас.</p>
+            </div>
+
+            <div class="mb-4">
+                <h4 class="fw-bold"><i class="bi bi-shield-check"></i> 2. Как използваме данните?</h4>
+                <ul>
+                    <li>За обработка и доставка на вашите поръчки.</li>
+                    <li>За подобряване на нашите услуги и предлагане на по-добри цени.</li>
+                    <li>За комуникация относно наличност на нови модели смартфони.</li>
+                </ul>
+            </div>
+
+            <div class="mb-4">
+                <h4 class="fw-bold"><i class="bi bi-lock"></i> 3. Защита на информацията</h4>
+                <p>Използваме криптирани връзки (SSL) и сигурни бази данни, за да гарантираме, че вашата информация е защитена от неоторизиран достъп.</p>
+            </div>
+
+            <div class="alert alert-info mt-5 border-0 shadow-sm">
+                <h5 class="fw-bold"><i class="bi bi-patch-question"></i> Въпроси?</h5>
+                <p class="mb-0">Ако имате въпроси относно нашите политики, можете да се свържете с нас на: <strong>support@phonestore.bg</strong></p>
+            </div>
+
+            <div class="text-center mt-4">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary px-4">Обратно към Начало</a>
+            </div>
+        </div>
+    </div>
+</div>
